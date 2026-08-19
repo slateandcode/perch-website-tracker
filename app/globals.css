@@ -1,0 +1,366 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Perch design tokens — "daylight instrument"
+   Ported 1:1 from the design project's tailwind.config.js. This file is the
+   single source of truth; see components/ui/* for the documented component
+   states (default / hover / focus).
+   --------------------------------------------------------------------------- */
+
+@theme {
+  /* Colour — seven tokens. Ink on paper; green only when something is live or up. */
+  --color-paper: #f5f6f7; /* page background — cool off-white, daylight not cream */
+  --color-surface: #ffffff; /* cards, inputs, nav — anything that holds content */
+  --color-ink: #15181c; /* primary text + the primary chart line */
+  --color-secondary: #697079; /* supporting text, labels, axis marks */
+  --color-hairline: #d6dade; /* borders, dividers, chart grid — always 1px */
+
+  /* signal: ONLY live / now / positive / up / primary CTA. Nothing else. */
+  --color-signal: #0fa968;
+  --color-signal-hover: #0c9159;
+  --color-signal-active: #0a7f4e;
+  --color-signal-tint: #e7f6ef;
+
+  /* warning: ONLY drops and errors, just as sparingly. */
+  --color-warning: #e5484d;
+  --color-warning-tint: #fdebec;
+
+  /* One extra neutral the components lean on: ghost-button + track fills. */
+  --color-wash: #eceef0;
+
+  /* A hairline with weight behind it — the border a card takes on hover, and
+     muted text on the terminal's dark surface. */
+  --color-hairline-strong: #8b9198;
+
+  /* The dark counterpart the design system reserves, used so far only by the
+     terminal in "Why Perch". Foreground only; it pairs with ink as the ground. */
+  --color-terminal-ink: #e8eaed;
+
+  /* Type scale — sizes carry their own leading/tracking/weight. */
+  --text-display: 3.5rem;
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 600;
+
+  --text-h1: 2.5rem;
+  --text-h1--line-height: 1.1;
+  --text-h1--letter-spacing: -0.015em;
+  --text-h1--font-weight: 600;
+
+  --text-h2: 1.75rem;
+  --text-h2--line-height: 1.2;
+  --text-h2--letter-spacing: -0.01em;
+  --text-h2--font-weight: 600;
+
+  --text-h3: 1.25rem;
+  --text-h3--line-height: 1.35;
+  --text-h3--font-weight: 600;
+
+  --text-h4: 1rem;
+  --text-h4--line-height: 1.45;
+  --text-h4--font-weight: 600;
+
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.6;
+
+  --text-small: 0.8125rem;
+  --text-small--line-height: 1.5;
+
+  /* uppercase mono eyebrows */
+  --text-label: 0.6875rem;
+  --text-label--line-height: 1;
+  --text-label--letter-spacing: 0.08em;
+  --text-label--font-weight: 500;
+
+  /* Radius — 4-6px, consistent. Never pill-round, never zero.
+     Named for their role (the scale is documented as chips/controls/cards)
+     so they don't shadow Tailwind's own rounded-sm / rounded-md. */
+  --radius-chip: 4px;
+  --radius-control: 5px;
+  --radius-card: 6px;
+
+  /* Motion — one orchestrated live moment, everything else near-still. */
+  --ease-instrument: cubic-bezier(0, 0, 0.2, 1);
+
+  /* The pop reveal's landing: a few percent past its mark and settle. Kept
+     this side of bouncy — it's an instrument, not a toy. */
+  --ease-pop: cubic-bezier(0.3, 1.28, 0.55, 1);
+
+  --animate-perch-pulse: perch-pulse 2.4s var(--ease-instrument) infinite;
+  --animate-perch-caret: perch-caret 1.1s steps(1) infinite;
+
+  /* The live cities on the map: a halo breathing out, the pin itself brightening
+     under it. Long and low-contrast on purpose — eight of these run at once. */
+  --animate-perch-city-halo: perch-city-halo 3.4s var(--ease-instrument) infinite;
+  --animate-perch-city-core: perch-city-core 3.4s ease-in-out infinite;
+
+  /* Pageviews travelling the rails in "how it works". */
+  --animate-perch-flow-x: perch-flow-x 3.4s linear infinite;
+  --animate-perch-flow-y: perch-flow-y 3.4s linear infinite;
+
+  /* A chart line drawing itself in after the range changes. Pairs with
+     pathLength="1", so the timing is the same whatever the series length. */
+  --animate-perch-draw: perch-draw 720ms var(--ease-instrument) both;
+  --animate-perch-fade: perch-fade 600ms var(--ease-instrument) both;
+
+  /* The hero settling in on load — same rise as the scroll reveal, run as a
+     keyframe because there's no scroll trigger above the fold. Elements pick
+     their own delay inline, so the column reads top to bottom. */
+  --animate-perch-enter: perch-enter 850ms var(--ease-instrument) both;
+
+  @keyframes perch-pulse {
+    0% {
+      transform: scale(1);
+      opacity: 0.5;
+    }
+    70%,
+    100% {
+      transform: scale(2.8);
+      opacity: 0;
+    }
+  }
+
+  @keyframes perch-caret {
+    0%,
+    55% {
+      opacity: 1;
+    }
+    56%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes perch-city-halo {
+    0% {
+      transform: scale(0.5);
+      opacity: 0;
+    }
+    18% {
+      opacity: 0.4;
+    }
+    100% {
+      transform: scale(3);
+      opacity: 0;
+    }
+  }
+
+  @keyframes perch-city-core {
+    0%,
+    100% {
+      opacity: 0.55;
+    }
+    45% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes perch-flow-x {
+    0% {
+      left: -2%;
+      opacity: 0;
+    }
+    12%,
+    88% {
+      opacity: 1;
+    }
+    100% {
+      left: 102%;
+      opacity: 0;
+    }
+  }
+
+  @keyframes perch-flow-y {
+    0% {
+      top: -6%;
+      opacity: 0;
+    }
+    12%,
+    88% {
+      opacity: 1;
+    }
+    100% {
+      top: 106%;
+      opacity: 0;
+    }
+  }
+
+  @keyframes perch-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes perch-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes perch-enter {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+  }
+}
+
+/* Font families are wired to next/font in app/layout.tsx, so they must stay as
+   var() references at use site — hence `inline`. */
+@theme inline {
+  --font-display: var(--font-instrument-sans), sans-serif; /* headings, with restraint */
+  --font-sans: var(--font-inter), sans-serif; /* body / UI */
+  --font-mono: var(--font-geist-mono), monospace; /* ALL numerals, metrics, labels */
+}
+
+/* ---------------------------------------------------------------------------
+   Base
+   --------------------------------------------------------------------------- */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--color-hairline);
+    text-underline-offset: 3px;
+  }
+
+  a:hover {
+    color: var(--color-ink);
+    text-decoration-color: var(--color-ink);
+  }
+
+  ::selection {
+    background: var(--color-signal-tint);
+    color: var(--color-ink);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Utilities
+   --------------------------------------------------------------------------- */
+
+/* 120ms hover — background, border and colour only. Nothing moves position. */
+@utility transition-hover {
+  transition-property: color, background-color, border-color, text-decoration-color;
+  transition-duration: 120ms;
+  transition-timing-function: var(--ease-instrument);
+}
+
+/* An SVG shape scales around itself rather than the canvas origin — what every
+   halo and sweep ring on the page needs. */
+@utility origin-fill-center {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* The interactive terminal draws its own block caret, so the native one has to
+   go — otherwise you get two. */
+@utility caret-none {
+  caret-color: transparent;
+}
+
+/* 700ms scroll reveal — rise + fade, once.
+   Driven by useReveal(), which only ever hides an element that started below
+   the fold, so content is visible without JS and never gets stuck hidden.
+   The transition lives on the "shown" state only, so dropping into "hidden"
+   on mount is instant and the reveal itself animates.
+
+   Sections rise as one block unless they mark children with
+   [data-reveal-item], which then reveal individually: "rise" is the default
+   20px lift, "pop" adds a scale-up that lands on the pop ease, "fade" is
+   opacity only (for table-adjacent things and decorations that shouldn't
+   move). --reveal-delay is the hook's stagger — items crossing the trigger
+   line together cascade instead of arriving as a wall. */
+@layer components {
+  [data-reveal="hidden"] {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  [data-reveal-item="pop"][data-reveal="hidden"] {
+    transform: translateY(16px) scale(0.95);
+  }
+
+  [data-reveal-item="fade"][data-reveal="hidden"] {
+    transform: none;
+  }
+
+  [data-reveal="shown"] {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 700ms var(--ease-instrument),
+      transform 750ms var(--ease-instrument);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  [data-reveal-item="pop"][data-reveal="shown"] {
+    transition:
+      opacity 600ms var(--ease-instrument),
+      transform 800ms var(--ease-pop);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+}
+
+/* The nav earns its shadow only once content is actually sliding underneath —
+   scroll-driven, so it costs no JavaScript and no listener. Browsers without
+   scroll timelines just keep the flat hairline, which is today's look. */
+@keyframes perch-nav-shadow {
+  to {
+    box-shadow: 0 8px 24px -18px rgb(21 24 28 / 0.35);
+  }
+}
+
+@utility nav-scroll-shadow {
+  @supports (animation-timeline: scroll()) {
+    animation: perch-nav-shadow linear both;
+    animation-timeline: scroll();
+    animation-range: 0 96px;
+  }
+}
+
+/* The maze ball docking into the terminal — one green pulse on the card, fired
+   by the journey hook setting data-perch-docked. Runs once and stays gone. */
+@keyframes perch-dock {
+  0% {
+    box-shadow: 0 0 0 0 rgb(15 169 104 / 0.35);
+  }
+  100% {
+    box-shadow: 0 0 0 14px rgb(15 169 104 / 0);
+  }
+}
+
+[data-perch-docked] {
+  animation: perch-dock 900ms var(--ease-instrument) 1;
+}
+
+/* prefers-reduced-motion stops every animation and transition. Counts still update.
+   The maze route shows statically pre-solved — the journey hook never runs, so
+   without this the solution would simply be missing. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  #perch-maze-route {
+    stroke-dashoffset: 0 !important;
+  }
+}
